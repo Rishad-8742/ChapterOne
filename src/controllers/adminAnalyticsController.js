@@ -1,8 +1,6 @@
 
 const Order = require("../models/orderModel");
 
-// Exclude cancelled, failed and refunded orders.
-// COD orders count as sales; Razorpay orders count only when paid.
 const SALES_MATCH = {
     orderStatus: { $ne: "CANCELLED" },
     paymentStatus: { $nin: ["FAILED", "REFUNDED"] },

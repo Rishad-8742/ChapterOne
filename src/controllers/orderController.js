@@ -1115,7 +1115,7 @@ exports.cancelOrder = async (req, res) => {
                 currentOrder.stockRestored = true;
             }
 
-            // Release coupon usage inside the transaction
+
 // Release coupon usage only once
 if (
     currentOrder.coupon &&
